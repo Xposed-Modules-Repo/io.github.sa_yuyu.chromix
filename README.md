@@ -1,79 +1,30 @@
 # chromix
 
-**让官方 Android Chrome 用上桌面级扩展体验的 LSPosed 模块。**
+chromix 是适用于 Android 版 Google Chrome 的 LSPosed 模块。可以在浏览器里安装用户脚本、管理广告过滤规则、选择下载器和调整网络隐私设置。
 
-无需更换魔改浏览器，直接在原版 Google Chrome（`com.android.chrome`）中原生集成 **油猴用户脚本、uBlock Origin 广告拦截、外部下载器接管、原生网络隐私增强** 以及 **可选的本地 AI（MCP）控制**。
+## 安装与作用域
 
----
+1. 从 [Releases](https://github.com/Xposed-Modules-Repo/io.github.sa_yuyu.chromix/releases/latest) 下载正式版 APK。设备需要 Android 9 或更新版本、arm64-v8a 和支持 API 102 的 LSPosed。
+2. 在 LSPosed 管理器中启用 chromix，勾选你实际使用的浏览器。可以同时选择多个渠道。
 
-## 核心功能
+   | 渠道 | 作用域包名 | 已验证版本 |
+   | --- | --- | --- |
+   | Chrome 稳定版 | `com.android.chrome` | 158.0.8127.107 |
+   | Chrome Beta | `com.chrome.beta` | 160.0.8195.35 |
+   | Chrome Dev | `com.chrome.dev` | 161.0.8207.0 |
 
-### 1. 油猴用户脚本（Userscripts）
-- **一键安装与管理**：浏览 Greasy Fork 等脚本站时直接拦截 `.user.js` 链接预览安装；支持本地导入、内置语法高亮编辑器、按站点开关与自定义排除规则。
-- **高兼容性运行**：参考 Violentmonkey 语义实现常用 `GM_*` / `GM.*` API（数据存储、跨域请求、文件下载、剪贴板、通知、标签页、菜单、Cookie 等），支持 `document-start` / `document-body` / `document-end`、页面/隔离环境以及同源/跨源 iframe。
+3. 强行停止并重新打开已勾选的浏览器。在 Chrome 的 **⋮ → 设置 → chromix** 中配置模块。当前网页的用户脚本和广告拦截快捷操作也可以从网页菜单进入。
 
-### 2. 广告拦截（基于 uBlock Origin 核心）
-- **开箱即用**：内置常用移动端广告拦截订阅源，支持自定义订阅、自定义规则与站点白名单一键放行。
-- **完整过滤能力**：支持网络请求拦截、URL 追踪参数清理（`removeparam`）、广告元素隐藏、内置重定向资源、Scriptlet 注入，以及**在网页中直接点选屏蔽元素**。
+## 功能
 
-### 3. Chrome 原生增强
-- **外部下载器接管**：拦截网页下载并转发给 ADM、1DM、Aria2 等第三方下载器，也可随时切回系统下载。
-- **禁用 WebRTC / 禁用 QUIC**：直接通过 Chromium 原生配置生效（阻止 WebRTC 非代理 UDP 泄露真实 IP，覆盖普通与无痕标签页；禁用 HTTP/3 QUIC 强制回退 TCP），不依赖脚本注入。
-- **原生界面融入**：所有入口直接嵌入 Chrome 设置、地址栏左侧网站控件与网页右上角 `⋮` 菜单，适配深浅色与 Material Design 3 风格。
+- **用户脚本**：从脚本站点打开 `.user.js` 链接预览并安装，也可以导入本地文件、编辑脚本或按站点启停。支持常用 GM API、早期注入及 iframe。
+- **广告拦截**：基于 adblock-rust，提供地区预置订阅、自定义订阅和规则、网络请求拦截、跟踪参数清理、元素隐藏及 scriptlet。可以在网页中点选要隐藏的元素。
+- **地址栏与下载**：可隐藏地址栏历史搜索建议，并选择系统或第三方下载器接管网页下载。
+- **网络隐私**：可限制 WebRTC 使用非代理 UDP，或禁用 QUIC。若启用这些选项，请在停用或卸载模块前关闭相应开关，恢复 Chrome 原生配置。
+- **备份与恢复**：用户脚本、广告拦截和 Chrome 设置支持分区导出和恢复，可预览后选择合并或覆盖。
 
-### 4. 分区备份与恢复
-- 将「用户脚本」「广告拦截」「Chrome 设置」打包导出为带清单的 ZIP 备份文件；恢复时支持先预览包内内容、按分区勾选，并自由选择**覆盖替换**或**合并导入**。
+## 诊断与反馈
 
-### 5. 本地 AI 控制（MCP，默认关闭）
-- 可选开启本地 MCP 服务，让桌面或本机 AI 客户端控制 Chrome 普通标签页；支持 Streamable HTTP / SSE 或通过 `adb forward` + [tools/mcp_stdio.py](https://github.com/sa-yuyu/chromix/blob/main/tools/mcp_stdio.py) 桥接。
+遇到问题时，在受影响渠道的 **Chrome 设置 → chromix → 模块设置 → 调试** 中查看 **Hook 状态**，或打开 **模块日志 → 导出**。反馈时请注明渠道、Chrome 版本和复现步骤。[提交问题](https://github.com/sa-yuyu/chromix/issues)
 
----
-
-## 运行环境
-
-| 项目 | 要求 |
-| :--- | :--- |
-| 目标浏览器 | Google Chrome（`com.android.chrome`） |
-| 设备架构 | `arm64-v8a` |
-| 系统版本 | Android 9.0 及以上（`minSdk 28`） |
-| Xposed 框架 | LSPosed（API 102） |
-| 最近验证版本 | Chrome `158.0.8127.107` |
-
-> chromix 在首次启动时通过离线 DEX 结构自动解析 Chrome 内部入口，不依赖硬编码混淆名，Chrome 常规升级后通常可自动适配。
-
----
-
-## 快速上手
-
-1. 在本页 **Releases**（或 [源码仓库 Releases](https://github.com/sa-yuyu/chromix/releases)）下载安装 APK。
-2. 打开 **LSPosed 管理器** → 启用 `chromix` → 作用域仅勾选 **Chrome（`com.android.chrome`）**。
-3. 强行停止并重新打开 Chrome。
-4. 在 Chrome 中使用：
-   - **全部设置与管理**：右上角 `⋮` → **设置** → **chromix**
-   - **当前网页快捷控制**：点击地址栏左侧的**网站控件**图标（或右上角 `⋮` 菜单）→ **用户脚本** / **广告拦截**
-
----
-
-## 使用提示
-
-- **停用或卸载模块前**：如果你开启了「禁用 WebRTC」或「禁用 QUIC」，因为它们直接写入了 Chrome 原生配置，停用或卸载模块前请先在 **设置 → chromix → Chrome 设置** 中关闭对应开关以恢复默认。
-- **无痕模式**：用户脚本与广告拦截默认仅在普通标签页生效；原生「禁用 WebRTC」「禁用 QUIC」对普通与无痕标签页同时有效。
-- **排查问题**：Chrome 更新后如遇到入口异常，可在 **设置 → chromix → 调试** 中查看 **Hook 状态** 与 **模块日志**。
-
----
-
-## 从源码构建
-
-```bash
-# 1. 构建并验证 Android 模块（含 arm64 原生桥接、JVM 单元测试与 Lint）
-./gradlew :app:testDebugUnitTest :app:assembleDebug :app:lintDebug
-
-# 2. 重新打包并测试 uBlock Origin 广告拦截引擎
-cd adblock && node tools/bundle_android.mjs && npm run verify-vendor && npm test
-```
-
----
-
-## 开源许可
-
-本项目基于 [GNU General Public License v3.0 or later](https://github.com/sa-yuyu/chromix/blob/main/LICENSE.txt) 开源。第三方组件及许可声明详见 [THIRD_PARTY_NOTICES.md](https://github.com/sa-yuyu/chromix/blob/main/THIRD_PARTY_NOTICES.md) 与 [adblock/THIRD_PARTY_NOTICES.md](https://github.com/sa-yuyu/chromix/blob/main/adblock/THIRD_PARTY_NOTICES.md)。
+[项目源码与构建说明](https://github.com/sa-yuyu/chromix) · [English documentation](https://github.com/sa-yuyu/chromix/blob/main/README.en.md) · [开源许可](https://github.com/sa-yuyu/chromix/blob/main/LICENSE.txt) · [第三方组件](https://github.com/sa-yuyu/chromix/blob/main/THIRD_PARTY_NOTICES.md)
