@@ -9,7 +9,7 @@ chromix 是适用于 Android 版 Google Chrome 的 LSPosed 模块。可以在浏
 
    | 渠道 | 作用域包名 | 已验证版本 |
    | --- | --- | --- |
-   | Chrome 稳定版 | `com.android.chrome` | 158.0.8127.107 |
+   | Chrome 稳定版 | `com.android.chrome` | 159.0.8154.80 |
    | Chrome Beta | `com.chrome.beta` | 160.0.8195.35 |
    | Chrome Dev | `com.chrome.dev` | 161.0.8207.0 |
 
