@@ -4,7 +4,7 @@
   <p>为 Android 版 Google Chrome 带来用户脚本、Rust 广告拦截与实用浏览器增强的 LSPosed 模块</p>
   <p>
     <a href="https://github.com/sa-yuyu/chromix/releases"><img src="https://img.shields.io/github/v/release/sa-yuyu/chromix?include_prereleases&style=flat-square&label=Release" alt="Release" /></a>
-    <a href="https://github.com/sa-yuyu/chromix/releases"><img src="https://img.shields.io/github/downloads/sa-yuyu/chromix/total?style=flat-square&label=Downloads" alt="Downloads" /></a>
+    <a href="https://github.com/Xposed-Modules-Repo/io.github.sa_yuyu.chromix/releases"><img src="https://img.shields.io/github/downloads/Xposed-Modules-Repo/io.github.sa_yuyu.chromix/total?style=flat-square&label=Downloads" alt="Downloads" /></a>
     <a href="https://github.com/sa-yuyu/chromix/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/sa-yuyu/chromix/build.yml?style=flat-square&label=CI" alt="CI" /></a>
     <img src="https://img.shields.io/badge/Android-9%2B%20(arm64--v8a)-3DDC84?style=flat-square" alt="Android 9+" />
     <img src="https://img.shields.io/badge/LSPosed-API%20102-6750A4?style=flat-square" alt="LSPosed API 102" />
